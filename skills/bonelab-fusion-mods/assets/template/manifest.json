@@ -1,0 +1,7 @@
+{
+  "name": "MyFusionMod",
+  "version_number": "1.0.0",
+  "description": "Adds a wave button that everyone in your Fusion server sees.",
+  "website_url": "",
+  "dependencies": ["bonelib-BoneLib-3.2.2", "LavaGang-MelonLoader-0.6.6"]
+}

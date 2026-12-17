@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ML>$(BONELAB_DIR)\MelonLoader\net6</ML>
+    <Game>$(BONELAB_DIR)\MelonLoader\Il2CppAssemblies</Game>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- MelonLoader -->
+    <Reference Include="MelonLoader" HintPath="$(ML)\MelonLoader.dll" Private="false" />
+    <Reference Include="0Harmony" HintPath="$(ML)\0Harmony.dll" Private="false" />
+    <Reference Include="Il2CppInterop.Runtime" HintPath="$(ML)\Il2CppInterop.Runtime.dll" Private="false" />
+    <Reference Include="Il2CppInterop.Common" HintPath="$(ML)\Il2CppInterop.Common.dll" Private="false" />
+
+    <!-- Game proxies -->
+    <Reference Include="Il2Cppmscorlib" HintPath="$(Game)\Il2Cppmscorlib.dll" Private="false" />
+    <Reference Include="Assembly-CSharp" HintPath="$(Game)\Assembly-CSharp.dll" Private="false" />
+    <Reference Include="Il2CppSLZ.Marrow" HintPath="$(Game)\Il2CppSLZ.Marrow.dll" Private="false" />
+    <Reference Include="UnityEngine.CoreModule" HintPath="$(Game)\UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="UnityEngine.PhysicsModule" HintPath="$(Game)\UnityEngine.PhysicsModule.dll" Private="false" />
+
+    <!-- BoneLib -->
+    <Reference Include="BoneLib" HintPath="$(BONELAB_DIR)\Mods\BoneLib.dll" Private="false" />
+
+    <!-- Fusion: only used by FusionBridge.cs; not needed at runtime -->
+    <Reference Include="LabFusion" HintPath="$(BONELAB_DIR)\Mods\LabFusion.dll" Private="false" />
+  </ItemGroup>
+
+  <Target Name="CheckGameDir" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(ML)\MelonLoader.dll')"
+           Text="MelonLoader not found. Set BONELAB_DIR to your BONELAB folder and run the game once with MelonLoader. Current value: '$(BONELAB_DIR)'" />
+  </Target>
+
+  <Target Name="CopyToMods" AfterTargets="Build" Condition="Exists('$(BONELAB_DIR)\Mods')">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(BONELAB_DIR)\Mods" />
+  </Target>
+
+</Project>

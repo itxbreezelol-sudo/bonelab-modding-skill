@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BONELAB code mods skill: stop your AI inventing BONELAB APIs</title>
-<meta name="description" content="A free skill for Claude Code and Codex that gives your coding agent a checked BoneLib 3.2.2 reference, working BONELAB mod recipes and a project template that builds.">
+<title>BONELAB Modding Skill: stop your AI inventing BONELAB APIs</title>
+<meta name="description" content="Two free skills for Claude Code and Codex: one for BONELAB code mods with a checked BoneLib 3.2.2 reference, one for multiplayer mods with BONELAB Fusion. Working recipes and templates that build.">
 <meta name="theme-color" content="#E4E7EA">
-<meta property="og:title" content="BONELAB code mods skill">
-<meta property="og:description" content="Checked BoneLib reference, mod recipes and a build-ready template for AI coding agents.">
+<meta property="og:title" content="BONELAB Modding Skill">
+<meta property="og:description" content="Two skills for AI coding agents: BONELAB code mods and Fusion multiplayer, with checked references and templates that build.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://itxbreezelol-sudo.github.io/bonelab-code-mods-skill/">
-<meta property="og:image" content="https://itxbreezelol-sudo.github.io/bonelab-code-mods-skill/og-image.png">
+<meta property="og:url" content="https://itxbreezelol-sudo.github.io/bonelab-modding-skill/">
+<meta property="og:image" content="https://itxbreezelol-sudo.github.io/bonelab-modding-skill/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A ragdoll mannequin labelled with BoneLib Player members next to the headline: Stop your AI from inventing BONELAB APIs.">
@@ -135,6 +135,23 @@
   .flow p { margin: 0; max-width: 52ch; }
   .flow .branch { margin-top: .5rem; padding: .5rem .8rem; border-left: 4px solid var(--cobalt); background: var(--lab); font-size: .95rem; }
 
+  /* the two skills */
+  .skills { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .skill { background: #fff; border: 2px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); padding: 1.4rem 1.4rem 1.5rem; border-top-width: 12px; }
+  .s-code { border-top-color: var(--cobalt); }
+  .s-fusion { border-top-color: var(--hazard); }
+  .skill h3 { font-family: var(--mono); font-stretch: 100%; font-weight: 600; font-size: 1rem; letter-spacing: 0; margin-bottom: .6rem; }
+  .skill p { margin: 0 0 .7rem; font-size: .97rem; }
+  .skill .what { font-size: 1.15rem; font-weight: 700; line-height: 1.3; }
+  .skill a { font-weight: 700; }
+
+  /* fusion pitfalls on a light band */
+  .band-lab .rules li, .band-panel .rules li { color: var(--ink); }
+  .band-lab .rules strong, .band-panel .rules strong { color: var(--ink); }
+  .band-lab .rules code.i, .band-panel .rules code.i { background: var(--panel); border-color: var(--ink); color: var(--ink); }
+  .noteBox { margin-top: 2.5rem; padding: 1.1rem 1.3rem; border: 2px solid var(--ink); border-left: 10px solid var(--cobalt); background: var(--panel); }
+  .noteBox strong { display: block; }
+
   /* closing call to action */
   .cta { background: var(--panel); border: 2px solid var(--ink); border-left: 10px solid var(--hazard); padding: clamp(1.5rem, 4vw, 2.5rem); display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; align-items: center; justify-content: space-between; box-shadow: 8px 8px 0 var(--ink); }
   .cta h2 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); max-width: 20ch; }
@@ -153,6 +170,8 @@
   .group a { font-family: var(--mono); font-size: .88rem; font-weight: 600; text-decoration: none; display: block; }
   .group a:hover { color: var(--cobalt); text-decoration: underline; text-underline-offset: 4px; }
   .group span { display: block; font-size: .95rem; }
+  .skill-label { font-family: var(--mono); font-stretch: 100%; font-weight: 600; font-size: 1rem; letter-spacing: 0; margin: 2.5rem 0 1.25rem; padding: .35rem .7rem; display: inline-block; background: var(--ink); color: var(--hazard); }
+  .skill-label:first-of-type { margin-top: 0; }
   .tmpl { margin-top: 2.5rem; padding: 1.2rem 1.4rem; background: var(--panel); border: 2px solid var(--ink); border-left: 10px solid var(--hazard); }
   .tmpl a { font-family: var(--mono); font-weight: 600; }
 
@@ -180,7 +199,7 @@
   footer p { margin: 0 0 .7rem; max-width: 70ch; }
 
   @media (max-width: 860px) {
-    .hero .wrap, .split, .rules, .groups, .limits { grid-template-columns: 1fr; }
+    .hero .wrap, .split, .rules, .groups, .limits, .skills { grid-template-columns: 1fr; }
     .split > h2 { position: static; }
     .spec dl { grid-template-columns: 1fr 1fr; }
     .spec dl > div { padding-left: 0; border-right: 0; border-bottom: 2px solid var(--ink); }
@@ -196,13 +215,13 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
   <div class="wrap">
-    <a class="name" href="#top"><i aria-hidden="true"></i>bonelab-code-mods</a>
+    <a class="name" href="#top"><i aria-hidden="true"></i>bonelab-modding-skill</a>
     <nav aria-label="Primary">
-      <a href="#why">Why</a>
+      <a href="#skills">The skills</a>
       <a href="#inside">What's inside</a>
       <a href="#install">Install</a>
       <a href="#limits">Limits</a>
-      <a class="btn-line" href="https://github.com/itxbreezelol-sudo/bonelab-code-mods-skill">GitHub</a>
+      <a class="btn-line" href="https://github.com/itxbreezelol-sudo/bonelab-modding-skill">GitHub</a>
     </nav>
   </div>
 </header>
@@ -212,12 +231,12 @@
     <div class="wrap">
       <div>
         <h1>Stop your AI from inventing BONELAB APIs.</h1>
-        <p class="lede">A free skill for Claude Code and Codex. It hands your agent a checked BoneLib 3.2.2 reference, mod recipes that work, and a project template that builds. When it can't verify a game member, it says so instead of guessing.</p>
+        <p class="lede">Two free skills for Claude Code and Codex: one for BONELAB code mods, one for multiplayer with Fusion. They hand your agent a checked BoneLib reference, recipes that work, and templates that build. When a game member can't be verified, the agent says so instead of guessing.</p>
         <div class="cmd">
-          <code id="clone">git clone https://github.com/itxbreezelol-sudo/bonelab-code-mods-skill.git</code>
+          <code id="clone">git clone https://github.com/itxbreezelol-sudo/bonelab-modding-skill.git</code>
           <button type="button" data-copy="#clone">Copy</button>
         </div>
-        <p class="hero-note">Then drop one folder into your skills directory. <a href="#install">Exact steps below.</a></p>
+        <p class="hero-note">Then copy the two skill folders into your agent's skills directory. <a href="#install">Exact steps below.</a></p>
       </div>
       <div>
         <div class="toy">
@@ -225,7 +244,7 @@
           <div class="floor" aria-hidden="true"></div>
         </div>
         <div class="toy-cap">
-          <span>Grab a limb and throw it. The labels are real BoneLib members.</span>
+          <span>Grab a limb and throw it. The labels are real BoneLib and Fusion members.</span>
           <button type="button" id="reset">Drop it again</button>
         </div>
       </div>
@@ -238,10 +257,37 @@
         <div><dt>Game patch</dt><dd>Patch 6</dd></div>
         <div><dt>BoneLib</dt><dd>3.2.2</dd></div>
         <div><dt>Marrow SDK</dt><dd>1.2.1</dd></div>
-        <div><dt>Targets</dt><dd>PCVR and Quest</dd></div>
+        <div><dt>LabFusion</dt><dd>1.14.3</dd></div>
       </dl>
     </div>
   </div>
+
+  <section class="band band-panel" id="skills">
+    <div class="wrap">
+      <div class="split">
+        <h2>Two skills that hand off to each other.</h2>
+        <div>
+          <p class="intro">Install both. Your agent picks the right one from what you ask, and the code skill passes multiplayer questions to the Fusion one.</p>
+          <div class="skills">
+            <article class="skill s-code">
+              <h3>bonelab-code-mods</h3>
+              <p class="what">Write, build and debug C# mods for PCVR and Quest.</p>
+              <p><strong>Wakes up on</strong> BONELAB, BoneLib, BoneMenu, MelonLoader, Marrow, barcodes, avatars, spawning.</p>
+              <p><strong>Carries</strong> 13 reference files and a fire-rate mod template.</p>
+              <a href="https://github.com/itxbreezelol-sudo/bonelab-modding-skill/blob/main/skills/bonelab-code-mods/SKILL.md">Read SKILL.md</a>
+            </article>
+            <article class="skill s-fusion">
+              <h3>bonelab-fusion-mods</h3>
+              <p class="what">Make a mod work for everyone in a server, not just you.</p>
+              <p><strong>Wakes up on</strong> Fusion, LabFusion, BONELAB multiplayer, syncing a mod or avatar.</p>
+              <p><strong>Carries</strong> 7 reference files and a "wave" template that still works without Fusion.</p>
+              <a href="https://github.com/itxbreezelol-sudo/bonelab-modding-skill/blob/main/skills/bonelab-fusion-mods/SKILL.md">Read SKILL.md</a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section class="band band-ink" id="why">
     <div class="wrap">
@@ -300,7 +346,8 @@
             <li>
               <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6"/></svg></span>
               <div><h3>It writes from the template</h3><p>A BoneLib event beats a hand-written Harmony patch.</p>
-                <p class="branch">A game member that isn't in the verified list? It opens the proxy DLL in ILSpy first.</p></div>
+                <p class="branch">A game member that isn't in the verified list? It opens the proxy DLL in ILSpy first.</p>
+                <p class="branch">Should other players see it? The Fusion skill takes over.</p></div>
             </li>
             <li>
               <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h13l-2 4 2 4H5"/></svg></span>
@@ -322,48 +369,105 @@
     </div>
   </section>
 
-  <section class="band band-lab" id="inside">
+  <section class="band band-lab" id="fusion">
     <div class="wrap">
       <div class="split">
-        <h2>Thirteen reference files, one template.</h2>
+        <h2>Multiplayer has its own traps.</h2>
+        <div>
+          <p class="intro">Fusion syncs plenty for you, silently blocks some calls, and ignores the rest. A mod that works alone can look broken to everyone else in the server. The Fusion skill knows which is which.</p>
+          <div class="compare">
+<pre class="code bad"><span class="tag">Local only. Nobody else sees the crate.</span>HelperMethods.SpawnCrate(barcode, position,
+    Quaternion.identity, Vector3.one);</pre>
+<pre class="code good"><span class="tag">Synced through the host.</span><span class="k">if</span> (NetworkInfo.HasServer)
+    NetworkAssetSpawner.Spawn(<span class="k">new</span> NetworkAssetSpawner.SpawnRequestInfo
+    {
+        Spawnable = <span class="k">new</span> Spawnable { crateRef = <span class="k">new</span> SpawnableCrateReference(barcode) },
+        Position = position,
+        Rotation = Quaternion.identity,
+        SpawnEffect = <span class="k">true</span>
+    });
+<span class="k">else</span>
+    HelperMethods.SpawnCrate(barcode, position, Quaternion.identity, Vector3.one);</pre>
+          </div>
+          <ul class="rules">
+            <li><strong>Keep Fusion optional.</strong>No Fusion types in your main mod class, or it throws when Fusion isn't installed.</li>
+            <li><strong>Check who sent it.</strong>The sender can be missing, and anyone can run a modified build. Range-check every value.</li>
+            <li><strong>Late joiners miss messages.</strong>Nothing is replayed, so the host has to send current state to each new player.</li>
+            <li><strong>Be careful with <code class="i">[Rpc]</code>.</strong>The receiver gets no sender id, so never use it for something a stranger shouldn't trigger.</li>
+            <li><strong>Switch abilities off in gamemodes.</strong>Check <code class="i">GamemodeManager.IsGamemodeStarted</code> before a power-up applies.</li>
+            <li><strong>Reset on disconnect.</strong>Networked state that survives a disconnect leaks into single player.</li>
+          </ul>
+          <p class="noteBox"><strong>No cheats, on purpose.</strong>Fusion's repository forbids AI tools from helping build mods that cheat, grief, impersonate players or evade bans. The skill follows that: no aimbots, fly or god mode in other people's servers, no mass spawning, no ID spoofing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-panel" id="inside">
+    <div class="wrap">
+      <div class="split">
+        <h2>Twenty reference files, two templates.</h2>
         <div>
           <p class="intro">The agent reads only what the task needs. Every file is plain Markdown, so you can read them too.</p>
+          <h3 class="skill-label">bonelab-code-mods</h3>
           <div class="groups">
             <div class="group">
               <h3>Get going</h3>
               <ul>
-                <li><a href="https://github.com/itxbreezelol-sudo/bonelab-code-mods-skill/blob/main/bonelab-code-mods/references/setup-build.md">setup-build.md</a><span>Tools, project setup, building, Thunderstore packaging.</span></li>
-                <li><a href="https://github.com/itxbreezelol-sudo/bonelab-code-mods-skill/blob/main/bonelab-code-mods/references/quest.md">quest.md</a><span>What changes on Quest and Android.</span></li>
-                <li><a href="https://github.com/itxbreezelol-sudo/bonelab-code-mods-skill/blob/main/bonelab-code-mods/references/troubleshooting.md">troubleshooting.md</a><span>The mod doesn't load, crashes, or does nothing.</span></li>
+                <li><a href="https://github.com/itxbreezelol-sudo/bonelab-modding-skill/blob/main/skills/bonelab-code-mods/references/setup-build.md">setup-build.md</a><span>Tools, project setup, building, Thunderstore packaging.</span></li>
+                <li><a href="https://github.com/itxbreezelol-sudo/bonelab-modding-skill/blob/main/skills/bonelab-code-mods/references/quest.md">quest.md</a><span>What changes on Quest and Android.</span></li>
+                <li><a href="https://github.com/itxbreezelol-sudo/bonelab-modding-skill/blob/main/skills/bonelab-code-mods/references/troubleshooting.md">troubleshooting.md</a><span>The mod doesn't load, crashes, or does nothing.</span></li>
               </ul>
             </div>
             <div class="group">
               <h3>Write the code</h3>
               <ul>
-                <li><a href="https://github.com/itxbreezelol-sudo/bonelab-code-mods-skill/blob/main/bonelab-code-mods/references/melonloader-il2cpp.md">melonloader-il2cpp.md</a><span>Entry point, IL2CPP rules, custom components, coroutines, Harmony.</span></li>
-                <li><a href="https://github.com/itxbreezelol-sudo/bonelab-code-mods-skill/blob/main/bonelab-code-mods/references/bonelib-api.md">bonelib-api.md</a><span>Events, player references, spawning, notifications, audio.</span></li>
-                <li><a href="https://github.com/itxbreezelol-sudo/bonelab-code-mods-skill/blob/main/bonelab-code-mods/references/bonemenu.md">bonemenu.md</a><span>In-game menu pages, toggles, sliders, dialogs.</span></li>
-                <li><a href="https://github.com/itxbreezelol-sudo/bonelab-code-mods-skill/blob/main/bonelab-code-mods/references/recipes.md">recipes.md</a><span>Full example mods: spawning, ammo, NPCs, gravity, avatars, levels, waves.</span></li>
+                <li><a href="https://github.com/itxbreezelol-sudo/bonelab-modding-skill/blob/main/skills/bonelab-code-mods/references/melonloader-il2cpp.md">melonloader-il2cpp.md</a><span>Entry point, IL2CPP rules, custom components, coroutines, Harmony.</span></li>
+                <li><a href="https://github.com/itxbreezelol-sudo/bonelab-modding-skill/blob/main/skills/bonelab-code-mods/references/bonelib-api.md">bonelib-api.md</a><span>Events, player references, spawning, notifications, audio.</span></li>
+                <li><a href="https://github.com/itxbreezelol-sudo/bonelab-modding-skill/blob/main/skills/bonelab-code-mods/references/bonemenu.md">bonemenu.md</a><span>In-game menu pages, toggles, sliders, dialogs.</span></li>
+                <li><a href="https://github.com/itxbreezelol-sudo/bonelab-modding-skill/blob/main/skills/bonelab-code-mods/references/recipes.md">recipes.md</a><span>Full example mods: spawning, ammo, NPCs, gravity, avatars, levels, waves.</span></li>
               </ul>
             </div>
             <div class="group">
               <h3>Know the game</h3>
               <ul>
-                <li><a href="https://github.com/itxbreezelol-sudo/bonelab-code-mods-skill/blob/main/bonelab-code-mods/references/barcodes.md">barcodes.md</a><span>Item, gun, NPC, avatar and level barcodes.</span></li>
-                <li><a href="https://github.com/itxbreezelol-sudo/bonelab-code-mods-skill/blob/main/bonelab-code-mods/references/marrow-runtime.md">marrow-runtime.md</a><span>RigManager, Gun, AssetSpawner, SceneStreamer and friends.</span></li>
-                <li><a href="https://github.com/itxbreezelol-sudo/bonelab-code-mods-skill/blob/main/bonelab-code-mods/references/avatars.md">avatars.md</a><span>Building an avatar in Unity, and switching or detecting one from code.</span></li>
-                <li><a href="https://github.com/itxbreezelol-sudo/bonelab-code-mods-skill/blob/main/bonelab-code-mods/references/avatar-abilities.md">avatar-abilities.md</a><span>Stats, UltEvents, and the marker-based approach.</span></li>
+                <li><a href="https://github.com/itxbreezelol-sudo/bonelab-modding-skill/blob/main/skills/bonelab-code-mods/references/barcodes.md">barcodes.md</a><span>Item, gun, NPC, avatar and level barcodes.</span></li>
+                <li><a href="https://github.com/itxbreezelol-sudo/bonelab-modding-skill/blob/main/skills/bonelab-code-mods/references/marrow-runtime.md">marrow-runtime.md</a><span>RigManager, Gun, AssetSpawner, SceneStreamer and friends.</span></li>
+                <li><a href="https://github.com/itxbreezelol-sudo/bonelab-modding-skill/blob/main/skills/bonelab-code-mods/references/avatars.md">avatars.md</a><span>Building an avatar in Unity, and switching or detecting one from code.</span></li>
+                <li><a href="https://github.com/itxbreezelol-sudo/bonelab-modding-skill/blob/main/skills/bonelab-code-mods/references/avatar-abilities.md">avatar-abilities.md</a><span>Stats, UltEvents, and the marker-based approach.</span></li>
               </ul>
             </div>
             <div class="group">
-              <h3>Content and multiplayer</h3>
+              <h3>Content mods</h3>
               <ul>
-                <li><a href="https://github.com/itxbreezelol-sudo/bonelab-code-mods-skill/blob/main/bonelab-code-mods/references/marrow-sdk.md">marrow-sdk.md</a><span>Pallets, crates, packing, the dev console.</span></li>
-                <li><a href="https://github.com/itxbreezelol-sudo/bonelab-code-mods-skill/blob/main/bonelab-code-mods/references/fusion.md">fusion.md</a><span>A short fallback for BONELAB Fusion multiplayer.</span></li>
+                <li><a href="https://github.com/itxbreezelol-sudo/bonelab-modding-skill/blob/main/skills/bonelab-code-mods/references/marrow-sdk.md">marrow-sdk.md</a><span>Pallets, crates, packing, the dev console.</span></li>
+                <li><a href="https://github.com/itxbreezelol-sudo/bonelab-modding-skill/blob/main/skills/bonelab-code-mods/references/fusion.md">fusion.md</a><span>A short fallback for when the Fusion skill isn't installed.</span></li>
               </ul>
             </div>
           </div>
-          <p class="tmpl"><a href="https://github.com/itxbreezelol-sudo/bonelab-code-mods-skill/tree/main/bonelab-code-mods/assets/template">assets/template</a> is a working fire-rate mod with preferences, a BoneMenu page and a csproj that checks your game folder before it builds.</p>
+          <p class="tmpl"><a href="https://github.com/itxbreezelol-sudo/bonelab-modding-skill/tree/main/skills/bonelab-code-mods/assets/template">assets/template</a> is a working fire-rate mod with preferences, a BoneMenu page and a csproj that checks your game folder before it builds.</p>
+
+          <h3 class="skill-label">bonelab-fusion-mods</h3>
+          <div class="groups">
+            <div class="group">
+              <h3>Sync a mod</h3>
+              <ul>
+                <li><a href="https://github.com/itxbreezelol-sudo/bonelab-modding-skill/blob/main/skills/bonelab-fusion-mods/references/module-setup.md">module-setup.md</a><span>Fusion modules, keeping Fusion optional, Quest and LemonLoader.</span></li>
+                <li><a href="https://github.com/itxbreezelol-sudo/bonelab-modding-skill/blob/main/skills/bonelab-fusion-mods/references/networking.md">networking.md</a><span>Messages, routes, validating input, late joiners.</span></li>
+                <li><a href="https://github.com/itxbreezelol-sudo/bonelab-modding-skill/blob/main/skills/bonelab-fusion-mods/references/players-and-events.md">players-and-events.md</a><span>Players, permissions, events, synced spawning.</span></li>
+              </ul>
+            </div>
+            <div class="group">
+              <h3>Adapt and extend</h3>
+              <ul>
+                <li><a href="https://github.com/itxbreezelol-sudo/bonelab-modding-skill/blob/main/skills/bonelab-fusion-mods/references/adapting-mods.md">adapting-mods.md</a><span>What's already synced, blocked, or local only.</span></li>
+                <li><a href="https://github.com/itxbreezelol-sudo/bonelab-modding-skill/blob/main/skills/bonelab-fusion-mods/references/gamemodes.md">gamemodes.md</a><span>Writing a custom gamemode.</span></li>
+                <li><a href="https://github.com/itxbreezelol-sudo/bonelab-modding-skill/blob/main/skills/bonelab-fusion-mods/references/unity-sdk.md">unity-sdk.md</a><span>Fusion's Marrow SDK components, no code.</span></li>
+                <li><a href="https://github.com/itxbreezelol-sudo/bonelab-modding-skill/blob/main/skills/bonelab-fusion-mods/references/avatar-abilities.md">avatar-abilities.md</a><span>Synced avatar abilities, two ways.</span></li>
+              </ul>
+            </div>
+          </div>
+          <p class="tmpl"><a href="https://github.com/itxbreezelol-sudo/bonelab-modding-skill/tree/main/skills/bonelab-fusion-mods/assets/template">assets/template</a> is a "wave" button everyone in the server sees. It still works alone when Fusion is missing.</p>
         </div>
       </div>
     </div>
@@ -389,10 +493,10 @@
             <button type="button" class="copy" data-copy="#installCmd">Copy</button>
           </div>
           <ol class="steps">
-            <li>Run the commands above. They put a folder called <code class="i">bonelab-code-mods</code> in your agent's skills directory.</li>
+            <li>Run the commands above. They put two folders, <code class="i">bonelab-code-mods</code> and <code class="i">bonelab-fusion-mods</code>, in your agent's skills directory. Want just one? Copy only that folder out of <code class="i">skills/</code>.</li>
             <li>Start a new session. Skills load when a session starts, so an open one won't see it.</li>
             <li>Set <code class="i">BONELAB_DIR</code> to your game folder if you want the agent to build for you. The game needs to have run once with MelonLoader.</li>
-            <li>Ask for a mod. Mentioning BONELAB, BoneLib or MelonLoader is enough to wake the skill up.</li>
+            <li>Ask for a mod. Mentioning BONELAB, BoneLib or MelonLoader wakes the code skill, and mentioning Fusion or multiplayer wakes the other.</li>
           </ol>
         </div>
       </div>
@@ -407,7 +511,7 @@
           <li><strong>It can't compile without your game.</strong> The proxy DLLs come from your own BONELAB install, and none of them ship here. Without them the agent should tell you the build is untested, not claim it passed.</li>
           <li><strong>Game classes are listed only where they were checked.</strong> For anything else the skill tells the agent to open the proxy DLL in ILSpy or dnSpy and confirm the name first.</li>
           <li><strong>It's pinned to one moment.</strong> Written in December 2026 against the versions above. If your DLLs disagree with the text, believe the DLLs.</li>
-          <li><strong>Multiplayer is thin here.</strong> For real Fusion support, pair it with a dedicated Fusion skill if you have one. Otherwise <code class="i">fusion.md</code> covers the basics.</li>
+          <li><strong>Nothing has been tried with two players.</strong> The Fusion skill's names were checked against <code class="i">LabFusion.dll</code> 1.14.3, but no one has played the code in a real server yet. Test with a second client, and expect Fusion's API to move.</li>
         </ul>
       </div>
     </div>
@@ -421,8 +525,8 @@
           <p>Open an issue with your game patch and BoneLib version. That's the most useful kind of report.</p>
         </div>
         <div class="btns">
-          <a class="btn solid" href="https://github.com/itxbreezelol-sudo/bonelab-code-mods-skill/issues/new">Open an issue</a>
-          <a class="btn line" href="https://github.com/itxbreezelol-sudo/bonelab-code-mods-skill">Star on GitHub</a>
+          <a class="btn solid" href="https://github.com/itxbreezelol-sudo/bonelab-modding-skill/issues/new">Open an issue</a>
+          <a class="btn line" href="https://github.com/itxbreezelol-sudo/bonelab-modding-skill">Star on GitHub</a>
         </div>
       </div>
     </div>
@@ -431,9 +535,9 @@
 
 <footer>
   <div class="wrap">
-    <p>Released under the MIT license. Source and issues: <a href="https://github.com/itxbreezelol-sudo/bonelab-code-mods-skill">github.com/itxbreezelol-sudo/bonelab-code-mods-skill</a>.</p>
+    <p>Released under the MIT license. Source and issues: <a href="https://github.com/itxbreezelol-sudo/bonelab-modding-skill">github.com/itxbreezelol-sudo/bonelab-modding-skill</a>.</p>
     <p>This is an unofficial community project. It isn't made by, endorsed by or connected to Stress Level Zero. BONELAB and the Marrow SDK belong to them, and the Marrow notes here are summaries that point back to the official docs.</p>
-    <p>It leans on the work of the <a href="https://github.com/yowchap/BoneLib">BoneLib</a> and <a href="https://github.com/LavaGang/MelonLoader">MelonLoader</a> teams.</p>
+    <p>It leans on the work of the <a href="https://github.com/yowchap/BoneLib">BoneLib</a>, <a href="https://github.com/LavaGang/MelonLoader">MelonLoader</a> and <a href="https://github.com/Lakatrazz/BONELAB-Fusion">BONELAB Fusion</a> teams.</p>
   </div>
 </footer>
 
@@ -451,14 +555,14 @@
   });
 
   /* install command builder */
-  const URL_ = 'https://github.com/itxbreezelol-sudo/bonelab-code-mods-skill.git';
+  const URL_ = 'https://github.com/itxbreezelol-sudo/bonelab-modding-skill.git';
   const state = { agent: 'claude', os: /Win/i.test(navigator.platform) || /Windows/i.test(navigator.userAgent) ? 'win' : 'unix' };
   const out = document.getElementById('installCmd');
   function render() {
     const d = state.agent === 'claude' ? '.claude' : '.codex';
     out.textContent = state.os === 'win'
-      ? `git clone ${URL_}\nNew-Item -ItemType Directory -Force "$HOME\\${d}\\skills" | Out-Null\nCopy-Item -Recurse -Force bonelab-code-mods-skill\\bonelab-code-mods "$HOME\\${d}\\skills\\"`
-      : `git clone ${URL_}\nmkdir -p ~/${d}/skills\ncp -r bonelab-code-mods-skill/bonelab-code-mods ~/${d}/skills/`;
+      ? `git clone ${URL_}\nNew-Item -ItemType Directory -Force "$HOME\\${d}\\skills" | Out-Null\nCopy-Item -Recurse -Force bonelab-modding-skill\\skills\\* "$HOME\\${d}\\skills\\"`
+      : `git clone ${URL_}\nmkdir -p ~/${d}/skills\ncp -r bonelab-modding-skill/skills/* ~/${d}/skills/`;
     document.querySelectorAll('[data-agent]').forEach(b => b.setAttribute('aria-pressed', b.dataset.agent === state.agent));
     document.querySelectorAll('[data-os]').forEach(b => b.setAttribute('aria-pressed', b.dataset.os === state.os));
   }
@@ -488,7 +592,8 @@
     ['head', 'Player.Head', 46, -26],
     ['lh', 'Player.LeftHand', -46, 30],
     ['rh', 'Player.RightHand', 46, 34],
-    ['pel', 'Player.RigManager', -50, -34]
+    ['pel', 'Player.RigManager', -50, -34],
+    ['rf', 'NetworkInfo.HasServer', 50, -30]
   ];
   let W, H, S, floorY, P, links, held = null, mouse = { x: 0, y: 0 }, running = false, calm = 0, last = 0, acc = 0;
 

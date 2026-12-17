@@ -1,44 +1,55 @@
-# BONELAB code mods skill
+# BONELAB Modding Skill
 
-![Stop your AI from inventing BONELAB APIs: a ragdoll mannequin labelled with BoneLib Player members](docs/og-image.png)
+![Stop your AI from inventing BONELAB APIs: a ragdoll mannequin labelled with BoneLib and Fusion members](docs/og-image.png)
 
-A skill for [Claude Code](https://claude.com/claude-code) and Codex that teaches your coding agent how to write BONELAB mods without making things up.
+Two skills for [Claude Code](https://claude.com/claude-code) and Codex that teach your coding agent how to write BONELAB mods without making things up.
 
-AI agents are bad at BONELAB modding for a simple reason: most of what's online is out of date. Old tutorials use `SLZ.*` namespaces and a BoneMenu API that no longer exists, so the agent writes code that looks right and fails on the first build. This skill gives it a reference that was checked against BoneLib 3.2.2, a set of mods that work, and a project template that builds. It also tells the agent to say "I couldn't verify this" instead of inventing a method name.
+AI agents are bad at BONELAB modding for a simple reason: most of what's online is out of date. Old tutorials use `SLZ.*` namespaces and a BoneMenu API that no longer exists, so the agent writes code that looks right and fails on the first build. These skills give it a reference checked against BoneLib 3.2.2, mods that work, and templates that build. They also tell the agent to say "I couldn't verify this" instead of inventing a method name.
 
-**Site:** https://itxbreezelol-sudo.github.io/bonelab-code-mods-skill/
+**Site:** https://itxbreezelol-sudo.github.io/bonelab-modding-skill/
+
+| Skill | Use it for | Wakes up on |
+|---|---|---|
+| [`bonelab-code-mods`](skills/bonelab-code-mods) | Writing, building and debugging C# mods for PCVR and Quest | BONELAB, BoneLib, BoneMenu, MelonLoader, Marrow, barcodes, avatars |
+| [`bonelab-fusion-mods`](skills/bonelab-fusion-mods) | Making a mod work for everyone in a Fusion server | Fusion, LabFusion, BONELAB multiplayer, syncing a mod or avatar |
+
+Install both. The code skill hands multiplayer questions to the Fusion skill.
 
 ## Install
 
-Clone the repo, then copy the `bonelab-code-mods` folder into your agent's skills directory.
+Clone the repo, then copy everything in `skills/` into your agent's skills directory.
 
 Windows (PowerShell), for Claude Code:
 
 ```powershell
-git clone https://github.com/itxbreezelol-sudo/bonelab-code-mods-skill.git
+git clone https://github.com/itxbreezelol-sudo/bonelab-modding-skill.git
 New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
-Copy-Item -Recurse -Force bonelab-code-mods-skill\bonelab-code-mods "$HOME\.claude\skills\"
+Copy-Item -Recurse -Force bonelab-modding-skill\skills\* "$HOME\.claude\skills\"
 ```
 
 macOS or Linux:
 
 ```sh
-git clone https://github.com/itxbreezelol-sudo/bonelab-code-mods-skill.git
+git clone https://github.com/itxbreezelol-sudo/bonelab-modding-skill.git
 mkdir -p ~/.claude/skills
-cp -r bonelab-code-mods-skill/bonelab-code-mods ~/.claude/skills/
+cp -r bonelab-modding-skill/skills/* ~/.claude/skills/
 ```
 
-For Codex, use `.codex` in place of `.claude`. Start a new session afterwards, because skills are read when a session starts.
+For Codex, use `.codex` in place of `.claude`. Want only one skill? Copy just that folder. Start a new session afterwards, because skills are read when a session starts.
 
 If you want the agent to build mods for you, set `BONELAB_DIR` to your game folder. The game has to have been launched once with MelonLoader so the proxy assemblies exist.
 
 ## Using it
 
-Ask for a mod and mention BONELAB, BoneLib or MelonLoader. That's enough to load the skill. Something like:
+Ask for a mod and mention what it's about. Something like:
 
 > Make a BONELAB mod that doubles gun fire rate while I hold the trigger, with a BoneMenu toggle.
 
+> Now make it work for everyone in a Fusion server, and only let the host turn it on.
+
 ## What's inside
+
+**`skills/bonelab-code-mods`** (13 reference files, one template)
 
 | Path | What it covers |
 |---|---|
@@ -53,23 +64,38 @@ Ask for a mod and mention BONELAB, BoneLib or MelonLoader. That's enough to load
 | `references/avatars.md`, `avatar-abilities.md` | Avatars from Unity and from code, plus abilities |
 | `references/marrow-sdk.md` | Content mods: pallets, crates, packing, the dev console |
 | `references/quest.md` | Quest and Android differences |
-| `references/fusion.md` | A short fallback for BONELAB Fusion multiplayer |
+| `references/fusion.md` | A short fallback for when the Fusion skill isn't installed |
 | `references/troubleshooting.md` | When a mod doesn't load, crashes, or does nothing |
 | `assets/template/` | A fire-rate mod with preferences, a menu page and a csproj that checks your game folder |
+
+**`skills/bonelab-fusion-mods`** (7 reference files, one template)
+
+| Path | What it covers |
+|---|---|
+| `SKILL.md` | Which route to take, the steps for adding Fusion support, and the rules |
+| `references/module-setup.md` | Fusion modules, keeping Fusion optional, Quest and LemonLoader |
+| `references/networking.md` | Messages, routes, validating input, late joiners, the `[Rpc]` attribute |
+| `references/players-and-events.md` | Players, permissions, events, synced spawning |
+| `references/adapting-mods.md` | What's already synced, silently blocked, or local only |
+| `references/gamemodes.md` | Writing a custom gamemode |
+| `references/unity-sdk.md` | Fusion's Marrow SDK components, no code |
+| `references/avatar-abilities.md` | Synced avatar abilities, two ways |
+| `assets/template/` | A "wave" button everyone in the server sees, which still works alone when Fusion is missing |
 
 ## Limits
 
 - It can't compile anything without your game. The proxy DLLs come from your own install and none are included.
-- Game classes are only listed where they were checked. For everything else the skill sends the agent to ILSpy or dnSpy.
-- It's written against Patch 6, BoneLib 3.2.2 and Marrow SDK 1.2.1 (December 2026). If your DLLs disagree with the text, trust the DLLs.
-- Multiplayer coverage is basic. A dedicated Fusion skill will do better if you have one.
+- Game classes are only listed where they were checked. For everything else the skills send the agent to ILSpy or dnSpy.
+- It's written against Patch 6, BoneLib 3.2.2, Marrow SDK 1.2.1 and LabFusion 1.14.3 (December 2026). If your DLLs disagree with the text, trust the DLLs.
+- Nothing in the Fusion skill has been tried with two players. Names were checked against `LabFusion.dll` 1.14.3, but test with a second client.
+- The Fusion skill won't help build cheats. Fusion's repository forbids AI tools from helping with mods that cheat, grief, impersonate players or evade bans, and the skill follows that.
 
 ## License and credits
 
-MIT, see [LICENSE](LICENSE). The skill text and template are original work.
+MIT, see [LICENSE](LICENSE). The skill text and templates are original work.
 
 This is an unofficial community project. It isn't made by, endorsed by or connected to Stress Level Zero. BONELAB and the Marrow SDK belong to them. The Marrow notes here are summaries that link back to the [official docs](https://github.com/StressLevelZero/MarrowSDK), and no game files or SLZ artwork are included.
 
-It builds on the work of the [BoneLib](https://github.com/yowchap/BoneLib) and [MelonLoader](https://github.com/LavaGang/MelonLoader) teams.
+It builds on the work of the [BoneLib](https://github.com/yowchap/BoneLib), [MelonLoader](https://github.com/LavaGang/MelonLoader) and [BONELAB Fusion](https://github.com/Lakatrazz/BONELAB-Fusion) teams.
 
 Found something wrong or out of date? Open an issue. A report with the game patch and BoneLib version is the most useful kind.
