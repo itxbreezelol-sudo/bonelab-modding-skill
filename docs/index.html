@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BONELAB code mods skill: stop your AI inventing BONELAB APIs</title>
+<meta name="description" content="A free skill for Claude Code and Codex that gives your coding agent a checked BoneLib 3.2.2 reference, working BONELAB mod recipes and a project template that builds.">
+<meta name="theme-color" content="#E4E7EA">
+<meta property="og:title" content="BONELAB code mods skill">
+<meta property="og:description" content="Checked BoneLib reference, mod recipes and a build-ready template for AI coding agents.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --lab: #E4E7EA;
+    --panel: #F6F7F8;
+    --ink: #14181F;
+    --cobalt: #2B44FF;
+    --hazard: #FFD400;
+    --line: rgba(20, 24, 31, .1);
+    --mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Archivo", system-ui, "Segoe UI", sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--ink);
+    background-color: var(--lab);
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2.5rem); }
+  .skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: #fff; padding: .6rem 1rem; z-index: 9; }
+  .skip:focus { left: 0; }
+
+  /* top bar */
+  .bar { display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 0; gap: 1rem; }
+  .bar .name { font-family: var(--mono); font-weight: 600; font-size: .95rem; text-decoration: none; }
+  .bar nav { display: flex; gap: 1.25rem; align-items: center; font-size: .95rem; }
+  .bar nav a { text-decoration: none; }
+  .bar nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .btn-line { border: 2px solid var(--ink); padding: .35rem .9rem; font-weight: 600; background: var(--panel); }
+  .btn-line:hover { background: var(--ink); color: var(--panel); text-decoration: none !important; }
+
+  /* hero */
+  .hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; padding: clamp(1.5rem, 5vw, 4rem) 0 clamp(3rem, 7vw, 6rem); }
+  h1, h2 { font-stretch: 125%; font-weight: 800; line-height: 1; letter-spacing: -.02em; margin: 0; }
+  h1 { font-size: clamp(2.3rem, 5.2vw, 4.4rem); }
+  .lede { font-size: 1.2rem; max-width: 50ch; margin: 1.5rem 0 2rem; }
+  .cmd { display: flex; align-items: stretch; background: var(--ink); color: #E8ECF2; max-width: 36rem; border: 2px solid var(--ink); }
+  .cmd code { font-family: var(--mono); font-size: .85rem; padding: .85rem 1rem; word-break: break-all; flex: 1; }
+  .cmd button { font: inherit; font-weight: 700; background: var(--hazard); color: var(--ink); border: 0; padding: 0 1.25rem; cursor: pointer; min-width: 6.5rem; }
+  .cmd button:hover { background: #fff; }
+  .hero-note { margin: .9rem 0 0; font-size: .95rem; }
+
+  /* ragdoll playground */
+  .toy { position: relative; border: 2px solid var(--ink); background-color: var(--panel); height: clamp(340px, 52vw, 480px); overflow: hidden;
+    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 28px 28px; }
+  .toy canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+  .toy canvas.holding { cursor: grabbing; }
+  .floor { position: absolute; left: 0; right: 0; bottom: 0; height: 30px; border-top: 2px solid var(--ink);
+    background: repeating-linear-gradient(-45deg, var(--hazard) 0 14px, var(--ink) 14px 28px); }
+  .toy-cap { display: flex; justify-content: space-between; gap: 1rem; align-items: center; margin-top: .7rem; font-size: .92rem; }
+  .toy-cap button { font: inherit; font-weight: 600; background: none; border: 0; padding: .2rem 0; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+
+  /* sections */
+  section { border-top: 2px solid var(--ink); padding: clamp(2.5rem, 6vw, 5rem) 0; }
+  h2 { font-size: clamp(1.8rem, 3.6vw, 2.9rem); max-width: 22ch; }
+  .intro { max-width: 58ch; margin: 1.25rem 0 0; }
+
+  /* before / after */
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 2.25rem; }
+  .code { background: var(--ink); color: #E8ECF2; font-family: var(--mono); font-size: .85rem; line-height: 1.7; margin: 0; padding: 1.1rem 1.25rem 1.3rem; overflow-x: auto; }
+  .code .tag { display: block; font-family: "Archivo", sans-serif; font-size: .85rem; font-weight: 700; margin-bottom: .7rem; }
+  .code.bad .tag { color: #FF8A7A; }
+  .code.good .tag { color: var(--hazard); }
+  .c { color: #8C97A8; }
+  .k { color: #9DB0FF; }
+  .rules { list-style: none; padding: 0; margin: 2.5rem 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 3rem; }
+  .rules li { padding-left: 1.1rem; border-left: 4px solid var(--hazard); }
+  .rules strong { display: block; }
+
+  /* file list */
+  .files { margin: 2.25rem 0 0; border-top: 1px solid var(--ink); }
+  .row { display: grid; grid-template-columns: minmax(12rem, 1fr) 2fr; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--ink); align-items: baseline; }
+  .row a { font-family: var(--mono); font-size: .9rem; font-weight: 600; text-decoration: none; }
+  .row a:hover { color: var(--cobalt); text-decoration: underline; text-underline-offset: 4px; }
+  .row span { max-width: 60ch; }
+
+  /* install */
+  .tabs { display: flex; flex-wrap: wrap; gap: 1.5rem; margin: 2rem 0 1rem; }
+  .seg { display: inline-flex; border: 2px solid var(--ink); background: var(--panel); }
+  .seg button { font: inherit; font-weight: 600; font-size: .95rem; background: none; border: 0; padding: .45rem 1rem; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--panel); }
+  .install { position: relative; }
+  .install pre { margin: 0; padding-right: 7.5rem; }
+  .install .copy { position: absolute; top: 0; right: 0; font: inherit; font-weight: 700; background: var(--hazard); color: var(--ink); border: 0; padding: .6rem 1.1rem; cursor: pointer; }
+  .install .copy:hover { background: #fff; }
+  .steps { margin: 2.25rem 0 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 1rem; max-width: 62ch; }
+  .steps li { counter-increment: s; padding-left: 2.6rem; position: relative; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 1.9rem; height: 1.9rem; background: var(--cobalt); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: .95rem; }
+  code.i { font-family: var(--mono); font-size: .88em; background: var(--panel); border: 1px solid var(--ink); padding: .05em .35em; }
+
+  /* limits */
+  .limits { margin: 2rem 0 0; padding: 0; list-style: none; display: grid; gap: 1.1rem; max-width: 66ch; }
+  .limits li { padding-left: 1.1rem; border-left: 4px solid var(--ink); }
+
+  footer { border-top: 2px solid var(--ink); background: var(--ink); color: #D5DAE2; padding: 2.5rem 0 3rem; font-size: .95rem; }
+  footer a { color: #fff; }
+  footer p { margin: 0 0 .7rem; max-width: 70ch; }
+
+  @media (max-width: 820px) {
+    .hero, .compare, .rules { grid-template-columns: 1fr; }
+    .row { grid-template-columns: 1fr; gap: .15rem; }
+    .bar nav a:not(.btn-line) { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header class="bar">
+    <a class="name" href="#top">bonelab-code-mods</a>
+    <nav aria-label="Primary">
+      <a href="#inside">What's inside</a>
+      <a href="#install">Install</a>
+      <a href="#limits">Limits</a>
+      <a class="btn-line" href="https://github.com/itxbreezelol-sudo/bonelab-code-mods-skill">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="hero" id="top">
+      <div>
+        <h1>Stop your AI from inventing BONELAB APIs.</h1>
+        <p class="lede">A free skill for Claude Code and Codex. It hands your agent a checked BoneLib 3.2.2 reference, mod recipes that work, and a project template that builds. When it can't verify a game member, it says so instead of guessing.</p>
+        <div class="cmd">
+          <code id="clone">git clone https://github.com/itxbreezelol-sudo/bonelab-code-mods-skill.git</code>
+          <button type="button" data-copy="#clone">Copy</button>
+        </div>
+        <p class="hero-note">Then drop one folder into your skills directory. <a href="#install">Exact steps below.</a></p>
+      </div>
+      <div>
+        <div class="toy">
+          <canvas id="rag" role="img" aria-label="A ragdoll mannequin you can grab and throw around"></canvas>
+          <div class="floor" aria-hidden="true"></div>
+        </div>
+        <div class="toy-cap">
+          <span>Grab a limb and throw it.</span>
+          <button type="button" id="reset">Drop it again</button>
+        </div>
+      </div>
+    </div>
+
+    <section id="why">
+      <h2>Most BONELAB tutorials won't compile any more.</h2>
+      <p class="intro">The game moved to IL2CPP proxy namespaces and a new BoneMenu API, but the old posts are still the top search results. An agent trained on them writes confident code that fails on the first build. The skill steers it to what works on Patch 6.</p>
+      <div class="compare">
+<pre class="code bad"><span class="tag">From an old tutorial. Won't compile.</span><span class="k">using</span> SLZ.Marrow;
+
+<span class="k">public override void</span> OnSceneWasLoaded(<span class="k">int</span> i, <span class="k">string</span> n)
+{
+    <span class="c">// player rig isn't ready yet</span>
+    MenuManager.CreateCategory(<span class="k">"My Mod"</span>, Color.cyan);
+}</pre>
+<pre class="code good"><span class="tag">What the skill pushes the agent toward.</span><span class="k">using</span> Il2CppSLZ.Marrow;
+
+<span class="k">public override void</span> OnInitializeMelon()
+{
+    Hooking.OnLevelLoaded += info => { <span class="c">/* rig exists */</span> };
+    Page.Root.CreatePage(<span class="k">"My Mod"</span>, Color.cyan);
+}</pre>
+      </div>
+      <ul class="rules">
+        <li><strong>Player references go stale.</strong>They aren't cleared on unload. Drop them in <code class="i">OnLevelUnloaded</code> and null-check.</li>
+        <li><strong>SpawnCrate has bad defaults.</strong>Leave rotation and scale out and you get an all-zero quaternion and a zero-size object.</li>
+        <li><strong>Events fire for everyone.</strong>NPC guns and other players' hands raise them too, so compare against your own rig.</li>
+        <li><strong>Use <code class="i">Cast&lt;T&gt;()</code>, not C# casts.</strong>Game objects are IL2CPP wrappers and plain casts fail.</li>
+        <li><strong>Subscribe once.</strong>A subscription inside a level-load handler stacks up on every level.</li>
+        <li><strong>Save preferences when they change.</strong>A Quest app often never quits cleanly, so the on-exit save never runs.</li>
+      </ul>
+    </section>
+
+    <section id="inside">
+      <h2>Thirteen reference files, one template.</h2>
+      <p class="intro">The agent reads only what the task needs. Each file below is plain Markdown, so you can read it too.</p>
+      <div class="files">
+        <div class="row"><a href="https://github.com/itxbreezelol-sudo/bonelab-code-mods-skill/blob/main/bonelab-code-mods/references/setup-build.md">setup-build.md</a><span>Installing tools, setting up the project, building, packaging for Thunderstore.</span></div>
+        <div class="row"><a href="https://github.com/itxbreezelol-sudo/bonelab-code-mods-skill/blob/main/bonelab-code-mods/references/melonloader-il2cpp.md">melonloader-il2cpp.md</a><span>The mod entry point, IL2CPP rules, custom components, coroutines, Harmony.</span></div>
+        <div class="row"><a href="https://github.com/itxbreezelol-sudo/bonelab-code-mods-skill/blob/main/bonelab-code-mods/references/bonelib-api.md">bonelib-api.md</a><span>Events, player references, spawning, notifications, audio.</span></div>
+        <div class="row"><a href="https://github.com/itxbreezelol-sudo/bonelab-code-mods-skill/blob/main/bonelab-code-mods/references/bonemenu.md">bonemenu.md</a><span>In-game menu pages, toggles, sliders, dialogs.</span></div>
+        <div class="row"><a href="https://github.com/itxbreezelol-sudo/bonelab-code-mods-skill/blob/main/bonelab-code-mods/references/recipes.md">recipes.md</a><span>Complete example mods to copy: spawning, ammo, NPCs, gravity, avatars, levels, waves.</span></div>
+        <div class="row"><a href="https://github.com/itxbreezelol-sudo/bonelab-code-mods-skill/blob/main/bonelab-code-mods/references/barcodes.md">barcodes.md</a><span>Item, gun, NPC, avatar and level barcodes.</span></div>
+        <div class="row"><a href="https://github.com/itxbreezelol-sudo/bonelab-code-mods-skill/blob/main/bonelab-code-mods/references/marrow-runtime.md">marrow-runtime.md</a><span>Game classes such as RigManager, Gun, AssetSpawner and SceneStreamer.</span></div>
+        <div class="row"><a href="https://github.com/itxbreezelol-sudo/bonelab-code-mods-skill/blob/main/bonelab-code-mods/references/avatars.md">avatars.md</a><span>Building an avatar in Unity, and switching or detecting one from code.</span></div>
+        <div class="row"><a href="https://github.com/itxbreezelol-sudo/bonelab-code-mods-skill/blob/main/bonelab-code-mods/references/avatar-abilities.md">avatar-abilities.md</a><span>Abilities on avatars: stats, UltEvents, and the marker-based approach.</span></div>
+        <div class="row"><a href="https://github.com/itxbreezelol-sudo/bonelab-code-mods-skill/blob/main/bonelab-code-mods/references/marrow-sdk.md">marrow-sdk.md</a><span>Content mods: pallets, crates, packing, the dev console.</span></div>
+        <div class="row"><a href="https://github.com/itxbreezelol-sudo/bonelab-code-mods-skill/blob/main/bonelab-code-mods/references/quest.md">quest.md</a><span>What changes on Quest and Android.</span></div>
+        <div class="row"><a href="https://github.com/itxbreezelol-sudo/bonelab-code-mods-skill/blob/main/bonelab-code-mods/references/fusion.md">fusion.md</a><span>A short fallback for multiplayer with BONELAB Fusion.</span></div>
+        <div class="row"><a href="https://github.com/itxbreezelol-sudo/bonelab-code-mods-skill/blob/main/bonelab-code-mods/references/troubleshooting.md">troubleshooting.md</a><span>The mod doesn't load, crashes, or does nothing.</span></div>
+        <div class="row"><a href="https://github.com/itxbreezelol-sudo/bonelab-code-mods-skill/tree/main/bonelab-code-mods/assets/template">assets/template</a><span>A fire-rate mod with preferences, a BoneMenu page and a csproj that checks your game folder.</span></div>
+      </div>
+    </section>
+
+    <section id="install">
+      <h2>Install it in a minute.</h2>
+      <div class="tabs">
+        <div class="seg" role="group" aria-label="Agent">
+          <button type="button" data-agent="claude" aria-pressed="true">Claude Code</button>
+          <button type="button" data-agent="codex" aria-pressed="false">Codex</button>
+        </div>
+        <div class="seg" role="group" aria-label="Operating system">
+          <button type="button" data-os="win" aria-pressed="true">Windows</button>
+          <button type="button" data-os="unix" aria-pressed="false">macOS / Linux</button>
+        </div>
+      </div>
+      <div class="install">
+        <pre class="code" id="installCmd"></pre>
+        <button type="button" class="copy" data-copy="#installCmd">Copy</button>
+      </div>
+      <ol class="steps">
+        <li>Run the commands above. They put a folder called <code class="i">bonelab-code-mods</code> in your agent's skills directory.</li>
+        <li>Start a new session. Skills load when a session starts, so an open one won't see it.</li>
+        <li>Set <code class="i">BONELAB_DIR</code> to your game folder if you want the agent to build for you. The game needs to have run once with MelonLoader.</li>
+        <li>Ask for a mod. Mentioning BONELAB, BoneLib or MelonLoader is enough to wake the skill up.</li>
+      </ol>
+    </section>
+
+    <section id="limits">
+      <h2>What it won't do for you.</h2>
+      <ul class="limits">
+        <li><strong>It can't compile without your game.</strong> The proxy DLLs come from your own BONELAB install, and none of them ship here. Without them the agent should tell you the build is untested, not claim it passed.</li>
+        <li><strong>Game classes are listed only where they were checked.</strong> For anything else the skill tells the agent to open the proxy DLL in ILSpy or dnSpy and confirm the name first.</li>
+        <li><strong>It's pinned to one moment.</strong> Patch 6, BoneLib 3.2.2, Marrow SDK 1.2.1, written in December 2026. If your DLLs disagree with the text, believe the DLLs.</li>
+        <li><strong>Multiplayer is thin here.</strong> For real Fusion support, pair it with a dedicated Fusion skill if you have one. Otherwise <code class="i">fusion.md</code> covers the basics.</li>
+      </ul>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>Released under the MIT license. Source and issues: <a href="https://github.com/itxbreezelol-sudo/bonelab-code-mods-skill">github.com/itxbreezelol-sudo/bonelab-code-mods-skill</a>.</p>
+    <p>This is an unofficial community project. It isn't made by, endorsed by or connected to Stress Level Zero. BONELAB and the Marrow SDK belong to them, and the Marrow notes here are summaries that point back to the official docs.</p>
+    <p>It leans on the work of the <a href="https://github.com/yowchap/BoneLib">BoneLib</a> and <a href="https://github.com/LavaGang/MelonLoader">MelonLoader</a> teams.</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  /* copy buttons */
+  document.querySelectorAll('[data-copy]').forEach(btn => {
+    const label = btn.textContent;
+    btn.addEventListener('click', async () => {
+      const text = document.querySelector(btn.dataset.copy).textContent;
+      try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; }
+      catch { btn.textContent = 'Press Ctrl+C'; }
+      setTimeout(() => (btn.textContent = label), 1800);
+    });
+  });
+
+  /* install command builder */
+  const URL_ = 'https://github.com/itxbreezelol-sudo/bonelab-code-mods-skill.git';
+  const state = { agent: 'claude', os: /Win/i.test(navigator.platform) || /Windows/i.test(navigator.userAgent) ? 'win' : 'unix' };
+  const out = document.getElementById('installCmd');
+  function render() {
+    const d = state.agent === 'claude' ? '.claude' : '.codex';
+    out.textContent = state.os === 'win'
+      ? `git clone ${URL_}\nNew-Item -ItemType Directory -Force "$HOME\\${d}\\skills" | Out-Null\nCopy-Item -Recurse -Force bonelab-code-mods-skill\\bonelab-code-mods "$HOME\\${d}\\skills\\"`
+      : `git clone ${URL_}\nmkdir -p ~/${d}/skills\ncp -r bonelab-code-mods-skill/bonelab-code-mods ~/${d}/skills/`;
+    document.querySelectorAll('[data-agent]').forEach(b => b.setAttribute('aria-pressed', b.dataset.agent === state.agent));
+    document.querySelectorAll('[data-os]').forEach(b => b.setAttribute('aria-pressed', b.dataset.os === state.os));
+  }
+  document.querySelectorAll('[data-agent]').forEach(b => b.addEventListener('click', () => { state.agent = b.dataset.agent; render(); }));
+  document.querySelectorAll('[data-os]').forEach(b => b.addEventListener('click', () => { state.os = b.dataset.os; render(); }));
+  render();
+
+  /* ragdoll: verlet points + distance constraints */
+  const cv = document.getElementById('rag');
+  const ctx = cv.getContext('2d');
+  const box = cv.parentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const FLOOR_H = 30;
+  const base = {
+    head: [0, 0], neck: [0, 22], ls: [-14, 26], rs: [14, 26], le: [-19, 52], re: [19, 52],
+    lh: [-20, 78], rh: [20, 78], pel: [0, 72], lhp: [-8, 74], rhp: [8, 74],
+    lk: [-10, 102], rk: [10, 102], lf: [-10, 130], rf: [10, 130]
+  };
+  const pairs = [
+    ['head','neck'],['neck','ls'],['neck','rs'],['ls','rs'],['ls','le'],['le','lh'],['rs','re'],['re','rh'],
+    ['neck','pel'],['ls','pel'],['rs','pel'],['pel','lhp'],['pel','rhp'],['lhp','rhp'],['lhp','lk'],['lk','lf'],
+    ['rhp','rk'],['rk','rf'],['head','ls'],['head','rs'],['neck','lhp'],['neck','rhp']
+  ];
+  const chains = [['ls','le','lh'], ['rs','re','rh'], ['lhp','lk','lf'], ['rhp','rk','rf'], ['neck','pel'], ['ls','rs'], ['lhp','rhp']];
+  let W, H, S, floorY, P, links, held = null, mouse = { x: 0, y: 0 }, running = false, calm = 0, last = 0, acc = 0;
+
+  function size() {
+    const dpr = window.devicePixelRatio || 1;
+    W = box.clientWidth; H = box.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    S = Math.min(2, Math.max(.8, H * .5 / 143));
+    floorY = H - FLOOR_H - 4;
+  }
+  function spawn() {
+    size();
+    const a = reduce ? 0 : (Math.random() - .5) * 2.2, cos = Math.cos(a), sin = Math.sin(a);
+    const cx = W / 2, cy = reduce ? floorY - 143 * S : -170 * S;
+    P = {};
+    for (const k in base) {
+      const [bx, by] = base[k], x0 = bx * S, y0 = (by - 65) * S;
+      const x = cx + x0 * cos - y0 * sin, y = cy + 65 * S + x0 * sin + y0 * cos;
+      P[k] = { x, y, px: x - (reduce ? 0 : (Math.random() - .5) * 4), py: y };
+    }
+    links = pairs.map(([a, b]) => ({ a: P[a], b: P[b], d: Math.hypot(P[a].x - P[b].x, P[a].y - P[b].y) }));
+    if (reduce) { for (let i = 0; i < 500; i++) step(); draw(); } else start();
+  }
+  function step() {
+    const g = .45 * S;
+    for (const k in P) {
+      const p = P[k];
+      const vx = (p.x - p.px) * .992, vy = (p.y - p.py) * .992;
+      p.px = p.x; p.py = p.y; p.x += vx; p.y += vy + g;
+    }
+    for (let it = 0; it < 10; it++) {
+      for (const l of links) {
+        const dx = l.b.x - l.a.x, dy = l.b.y - l.a.y, d = Math.hypot(dx, dy) || .0001, f = (d - l.d) / d * .5;
+        l.a.x += dx * f; l.a.y += dy * f; l.b.x -= dx * f; l.b.y -= dy * f;
+      }
+      for (const k in P) {
+        const p = P[k];
+        if (p.x < 8) p.x = 8; else if (p.x > W - 8) p.x = W - 8;
+        if (p.y > floorY) { p.y = floorY; p.px += (p.x - p.px) * .25; }
+      }
+      if (held) { held.x = mouse.x; held.y = mouse.y; }
+    }
+    let e = 0; for (const k in P) e += Math.abs(P[k].x - P[k].px) + Math.abs(P[k].y - P[k].py);
+    calm = e < 6 && !held ? calm + 1 : 0;
+  }
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    for (const [w, c] of [[10 * S, '#14181F'], [5 * S, '#F6F7F8']]) {
+      ctx.lineWidth = w; ctx.strokeStyle = c;
+      for (const ch of chains) {
+        ctx.beginPath(); ch.forEach((k, i) => i ? ctx.lineTo(P[k].x, P[k].y) : ctx.moveTo(P[k].x, P[k].y)); ctx.stroke();
+      }
+    }
+    ctx.lineWidth = 3; ctx.strokeStyle = '#14181F'; ctx.fillStyle = '#F6F7F8';
+    ctx.beginPath(); ctx.arc(P.head.x, P.head.y, 13 * S, 0, 7); ctx.fill(); ctx.stroke();
+    if (held) { ctx.strokeStyle = '#2B44FF'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(held.x, held.y, 16 * S, 0, 7); ctx.stroke(); }
+  }
+  function frame(t) {
+    acc += Math.min(50, t - last); last = t;
+    while (acc >= 16.67) { step(); acc -= 16.67; }
+    draw();
+    if (calm > 40) { running = false; return; }
+    requestAnimationFrame(frame);
+  }
+  function start() { calm = 0; if (!running) { running = true; last = performance.now(); acc = 0; requestAnimationFrame(frame); } }
+  function at(e) { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+  function nearest(m) {
+    let best = null, bd = 44 * S / 1.4;
+    for (const k in P) { const d = Math.hypot(P[k].x - m.x, P[k].y - m.y); if (d < bd) { bd = d; best = P[k]; } }
+    return best;
+  }
+  cv.addEventListener('pointerdown', e => {
+    mouse = at(e); const p = nearest(mouse);
+    if (!p) return;
+    held = p; cv.setPointerCapture(e.pointerId); cv.classList.add('holding'); start();
+  });
+  cv.addEventListener('pointermove', e => { if (held) mouse = at(e); });
+  const drop = () => {
+    if (!held) return;
+    const vx = held.x - held.px, vy = held.y - held.py, m = Math.hypot(vx, vy);
+    if (m > 40) { held.px = held.x - vx / m * 40; held.py = held.y - vy / m * 40; }
+    held = null; cv.classList.remove('holding'); start();
+  };
+  cv.addEventListener('pointerup', drop);
+  cv.addEventListener('pointercancel', drop);
+  document.getElementById('reset').addEventListener('click', spawn);
+  // mobile address bars fire resize on scroll; only restart when the width really changed
+  let rt, lastW = box.clientWidth;
+  addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (box.clientWidth !== lastW) { lastW = box.clientWidth; spawn(); } }, 200); });
+  spawn();
+})();
+</script>
+</body>
+</html>

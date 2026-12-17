@@ -1,0 +1,7 @@
+{
+  "name": "MyBonelabMod",
+  "version_number": "1.0.0",
+  "description": "Changes the fire rate of guns you pick up.",
+  "website_url": "",
+  "dependencies": ["bonelib-BoneLib-3.2.2", "LavaGang-MelonLoader-0.6.6"]
+}
