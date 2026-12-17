@@ -1,5 +1,7 @@
 # BONELAB code mods skill
 
+![Stop your AI from inventing BONELAB APIs: a ragdoll mannequin labelled with BoneLib Player members](docs/og-image.png)
+
 A skill for [Claude Code](https://claude.com/claude-code) and Codex that teaches your coding agent how to write BONELAB mods without making things up.
 
 AI agents are bad at BONELAB modding for a simple reason: most of what's online is out of date. Old tutorials use `SLZ.*` namespaces and a BoneMenu API that no longer exists, so the agent writes code that looks right and fails on the first build. This skill gives it a reference that was checked against BoneLib 3.2.2, a set of mods that work, and a project template that builds. It also tells the agent to say "I couldn't verify this" instead of inventing a method name.
