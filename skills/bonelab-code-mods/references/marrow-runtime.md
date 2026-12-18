@@ -202,6 +202,8 @@ More complete examples: [recipes.md](recipes.md).
 
 ## Content model and barcodes
 
+This is the short version. Making pallets, crates and data cards in Unity is covered by the `bonelab-marrow-sdk` skill.
+
 A **pallet** is a mod package. It holds **crates** (spawnable, avatar, level) and **data cards** (BoneTags, Mono Discs, ...). Each has a unique **barcode** string, which is how code refers to it. Modded content uses barcodes like `Author.PalletName.Spawnable.ItemName`; vanilla ones are in [barcodes.md](barcodes.md). A barcode only resolves if that pallet is installed, and only after the Asset Warehouse is ready.
 
 ## Exploring unknown classes

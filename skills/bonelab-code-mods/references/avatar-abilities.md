@@ -1,38 +1,19 @@
 # Giving avatars abilities
 
-An avatar is content: it cannot carry your C#. An ability therefore comes from one of three places. None of the recipes here have been tried in game.
+An avatar is content: it cannot carry your C#. A code mod gives it abilities by **reading markers** on the avatar being worn, which this file covers. The two code-free routes belong to the Marrow SDK skill. **If a skill named `bonelab-marrow-sdk` appears in your available skills, load it with the Skill tool** for them. None of the recipes here have been tried in game.
+
+| Route | Players need | Where it lives |
+|---|---|---|
+| Stats only (strength, speed, mass, size) | The avatar | `bonelab-marrow-sdk`, `references/avatars.md` |
+| UltEvents inside the avatar (toggle objects, sounds, particles) | The avatar; works on Quest | `bonelab-marrow-sdk`, `references/avatars.md` |
+| **A code mod that reads markers** | The avatar and your mod | this file; PC, or Quest with LemonLoader |
 
 ## Contents
-- Choosing a route
-- Route 1: stats only
-- Route 2: UltEvents inside the avatar
-- Route 3: a code mod that reads markers
+- The marker approach
 - The ability mod
 - Making it work in multiplayer
 
-## Choosing a route
-
-| Route | Players need | Can do | Limits |
-|---|---|---|---|
-| Stats | The avatar | Strength, speed, mass, size | Only what the avatar system has ([avatars.md](avatars.md)) |
-| UltEvents | The avatar (works on Quest) | What the game lets UltEvents call: toggle objects, sounds, particles | No custom code; some calls are restricted |
-| Code mod | The avatar and your mod | Anything a mod can do | PC, or Quest with LemonLoader |
-
-## Route 1: stats only
-
-"Abilities" like running fast or hitting hard are avatar stats, set on the Avatar script in the SDK. See [avatars.md](avatars.md). No scripting at all.
-
-## Route 2: UltEvents inside the avatar
-
-UltEvents (included in the Marrow SDK; docs at kybernetik.com.au/ultevents) lets a component in the prefab call methods on other objects without code. The pattern:
-
-1. Put the effect (particle system, audio source, light) in a child object of the avatar.
-2. Add an UltEvents event source that fires on the moment you want (the plugin ships components for triggers, collisions and lifecycle).
-3. Point the event at the effect: `GameObject.SetActive`, `ParticleSystem.Play`, `AudioSource.Play`.
-
-**Not verified:** which event source components BONELAB ships and runs on avatars, and which calls its security rules allow (Marrow SDK 1.2.1 tightened them). Build the smallest possible test first, a sound on one trigger, before designing around it. Community ability avatars exist but break across game updates more often than plain ones.
-
-## Route 3: a code mod that reads markers
+## The marker approach
 
 The reliable route when you want real behaviour. The avatar author adds **empty child objects** to the avatar prefab with agreed names; the mod looks for them on whatever avatar you wear. No scripts go into the pallet, and one mod serves any number of avatars.
 
@@ -42,7 +23,7 @@ The reliable route when you want real behaviour. The avatar author adds **empty 
 | `Ability.InfiniteAmmo` | Reserve ammo refills |
 | `Ability.Shockwave` | Raise both hands above your head to damage nearby NPCs |
 
-In Unity: right-click the avatar root, *Create Empty*, give it the exact name, leave it enabled, pack the avatar.
+For the author: in Unity, right-click the avatar root, *Create Empty*, give it the exact name, leave it enabled, and pack the avatar. Making and packing the avatar is covered in the Marrow SDK skill.
 
 ## The ability mod
 

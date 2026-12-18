@@ -69,7 +69,7 @@ Open a new terminal (and restart the IDE) afterwards. With a mod manager, MelonL
 
 A third-party NuGet or helper DLL your mod needs at runtime goes in `UserLibs`, not `Mods`.
 
-Content mods (avatars, levels) use a different `Mods` folder under `AppData\LocalLow`; see [marrow-sdk.md](marrow-sdk.md).
+Content mods (avatars, levels, packed pallets) use a different `Mods` folder: `%USERPROFILE%\AppData\LocalLow\Stress Level Zero\BONELAB\Mods` on PC. A pallet dropped in the game folder's `Mods`, or a DLL dropped in `LocalLow`, does nothing. Making that content is the `bonelab-marrow-sdk` skill's job.
 
 ## Project file explained
 

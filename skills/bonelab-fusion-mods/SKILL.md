@@ -15,12 +15,12 @@ Facts here come from Fusion's source and wiki, with names checked against the re
 |---|---|---|
 | A code mod (or a new one) | A Fusion **module** with module messages | [module-setup.md](references/module-setup.md), then [networking.md](references/networking.md) |
 | An existing mod that misbehaves in servers | Check each game call | [adapting-mods.md](references/adapting-mods.md) |
-| A level, item or avatar made in the Marrow SDK, no code | Fusion SDK components | [unity-sdk.md](references/unity-sdk.md) |
+| A level, item or avatar made in the Marrow SDK, no code | Fusion SDK components (the `bonelab-marrow-sdk` skill covers the base SDK) | [unity-sdk.md](references/unity-sdk.md) |
 | Abilities on avatars | Markers plus messages, or SDK components | [avatar-abilities.md](references/avatar-abilities.md) |
 | Players, permissions, events, spawning | Fusion's public API | [players-and-events.md](references/players-and-events.md) |
 | A new game mode | The `Gamemode` class | [gamemodes.md](references/gamemodes.md) |
 
-For everything that is not multiplayer (BoneLib, BoneMenu, Harmony, build setup, barcodes), use the **bonelab-code-mods** skill if it is in your available skills.
+For everything that is not multiplayer (BoneLib, BoneMenu, Harmony, build setup, barcodes), use the **bonelab-code-mods** skill if it is in your available skills. For making the level, avatar or item itself in Unity, use **bonelab-marrow-sdk**.
 
 ## Adding Fusion support to a mod
 

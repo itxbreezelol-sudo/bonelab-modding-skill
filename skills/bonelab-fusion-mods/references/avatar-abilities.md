@@ -1,6 +1,6 @@
 # Synced avatar abilities
 
-Two routes. Both are worked out from Fusion's source and are untested in game. Building the avatar and the single-player code are covered by the bonelab-code-mods skill (`references/avatar-abilities.md` there).
+Two routes. Both are worked out from Fusion's source and are untested in game. Building the avatar is covered by the bonelab-marrow-sdk skill (`references/avatars.md` there), and the single-player code by the bonelab-code-mods skill (`references/avatar-abilities.md` there).
 
 ## Route A: Fusion SDK components on the avatar (no code)
 

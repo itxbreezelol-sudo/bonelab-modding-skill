@@ -38,6 +38,18 @@ This list is only what BoneLib names. For anything else:
 - A modded crate's barcode is usually `Author.PalletName.Spawnable.ItemName` (or `.Avatar.`, `.Level.`). Read it from the crate in the Asset Warehouse, or from the packed pallet's JSON.
 - To learn the barcode of the level you are in, log `info.barcode` from `Hooking.OnLevelLoaded`.
 
+**Using your own pallet from a code mod.** A pallet can't run C#, but your mod can spawn its items by barcode, react to its levels, and cope when it isn't installed. Name the pallet as a dependency in your README. Making the pallet is the `bonelab-marrow-sdk` skill's job.
+
+```csharp
+Hooking.OnLevelLoaded += info =>
+{
+    if (info.barcode != "Author.PalletName.Level.MyArena") return;
+    LoggerInstance.Msg("My arena loaded");
+};
+```
+
+Read the real barcode from the crate's inspector in Unity, and don't assume a barcode resolves: it works only if that pallet is installed, and only after the Asset Warehouse is ready.
+
 ## Avatars
 
 | Constant | Barcode |

@@ -1,6 +1,6 @@
 # Fusion Marrow SDK (no code)
 
-For levels, spawnables and avatars made in Unity with the Marrow SDK. Fusion publishes an extra Unity package with its latest GitHub release (wiki page "Marrow SDK"); import it into your Marrow SDK project. Logic is wired with UltEvents.
+For levels, spawnables and avatars made in Unity with the Marrow SDK. Fusion publishes an extra Unity package with its latest GitHub release (wiki page "Marrow SDK"); import it into your Marrow SDK project. Logic is wired with UltEvents. Setting up that project, pallets, zones, packing and the rest of the base SDK are the **bonelab-marrow-sdk** skill's job; load it if it is available.
 
 The component names below exist in LabFusion.dll 1.14.3. None were tried in Unity or in game.
 

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BONELAB Modding Skill: stop your AI inventing BONELAB APIs</title>
-<meta name="description" content="Two free skills for Claude Code and Codex: one for BONELAB code mods with a checked BoneLib 3.2.2 reference, one for multiplayer mods with BONELAB Fusion. Working recipes and templates that build.">
+<meta name="description" content="Three free skills for Claude Code and Codex: BONELAB code mods with a checked BoneLib 3.2.2 reference, multiplayer with BONELAB Fusion, and content (levels, avatars, zones) with the Marrow SDK. Working recipes and templates, and no invented APIs.">
 <meta name="theme-color" content="#E4E7EA">
 <meta property="og:title" content="BONELAB Modding Skill">
-<meta property="og:description" content="Two skills for AI coding agents: BONELAB code mods and Fusion multiplayer, with checked references and templates that build.">
+<meta property="og:description" content="Three skills for AI agents: BONELAB code mods, Fusion multiplayer and the Marrow SDK, with checked references and templates that build.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://itxbreezelol-sudo.github.io/bonelab-modding-skill/">
 <meta property="og:image" content="https://itxbreezelol-sudo.github.io/bonelab-modding-skill/og-image.png">
@@ -135,11 +135,16 @@
   .flow p { margin: 0; max-width: 52ch; }
   .flow .branch { margin-top: .5rem; padding: .5rem .8rem; border-left: 4px solid var(--cobalt); background: var(--lab); font-size: .95rem; }
 
-  /* the two skills */
+  /* the skills */
   .skills { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
   .skill { background: #fff; border: 2px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); padding: 1.4rem 1.4rem 1.5rem; border-top-width: 12px; }
   .s-code { border-top-color: var(--cobalt); }
   .s-fusion { border-top-color: var(--hazard); }
+  .s-marrow { border-top-color: var(--ink); grid-column: 1 / -1; }
+  .band-ink .term { background: var(--ink-2); border-color: #394253; margin-top: 2.5rem; }
+  .split > * { min-width: 0; }
+  .install pre { overflow-x: auto; }
+  .band-ink .noteBox { color: var(--ink); }
   .skill h3 { font-family: var(--mono); font-stretch: 100%; font-weight: 600; font-size: 1rem; letter-spacing: 0; margin-bottom: .6rem; }
   .skill p { margin: 0 0 .7rem; font-size: .97rem; }
   .skill .what { font-size: 1.15rem; font-weight: 700; line-height: 1.3; }
@@ -218,6 +223,7 @@
     <a class="name" href="#top"><i aria-hidden="true"></i>bonelab-modding-skill</a>
     <nav aria-label="Primary">
       <a href="#skills">The skills</a>
+      <a href="#marrow">Marrow SDK</a>
       <a href="#inside">What's inside</a>
       <a href="#install">Install</a>
       <a href="#limits">Limits</a>
@@ -231,12 +237,12 @@
     <div class="wrap">
       <div>
         <h1>Stop your AI from inventing BONELAB APIs.</h1>
-        <p class="lede">Two free skills for Claude Code and Codex: one for BONELAB code mods, one for multiplayer with Fusion. They hand your agent a checked BoneLib reference, recipes that work, and templates that build. When a game member can't be verified, the agent says so instead of guessing.</p>
+        <p class="lede">Three free skills for Claude Code and Codex: BONELAB code mods, multiplayer with Fusion, and content made with the Marrow SDK. They hand your agent a checked BoneLib reference, the SDK's real workflow, recipes that work, and templates that build. When a game member can't be verified, the agent says so instead of guessing.</p>
         <div class="cmd">
           <code id="clone">git clone https://github.com/itxbreezelol-sudo/bonelab-modding-skill.git</code>
           <button type="button" data-copy="#clone">Copy</button>
         </div>
-        <p class="hero-note">Then copy the two skill folders into your agent's skills directory. <a href="#install">Exact steps below.</a></p>
+        <p class="hero-note">Then copy the three skill folders into your agent's skills directory. <a href="#install">Exact steps below.</a></p>
       </div>
       <div>
         <div class="toy">
@@ -265,15 +271,15 @@
   <section class="band band-panel" id="skills">
     <div class="wrap">
       <div class="split">
-        <h2>Two skills that hand off to each other.</h2>
+        <h2>Three skills that hand off to each other.</h2>
         <div>
-          <p class="intro">Install both. Your agent picks the right one from what you ask, and the code skill passes multiplayer questions to the Fusion one.</p>
+          <p class="intro">Install all three. Your agent picks the right one from what you ask. The code skill passes multiplayer questions to the Fusion one and level or avatar questions to the Marrow SDK one.</p>
           <div class="skills">
             <article class="skill s-code">
               <h3>bonelab-code-mods</h3>
               <p class="what">Write, build and debug C# mods for PCVR and Quest.</p>
-              <p><strong>Wakes up on</strong> BONELAB, BoneLib, BoneMenu, MelonLoader, Marrow, barcodes, avatars, spawning.</p>
-              <p><strong>Carries</strong> 13 reference files and a fire-rate mod template.</p>
+              <p><strong>Wakes up on</strong> BONELAB, BoneLib, BoneMenu, MelonLoader, barcodes, spawning, guns, NPCs, the player rig.</p>
+              <p><strong>Carries</strong> 12 reference files and a fire-rate mod template.</p>
               <a href="https://github.com/itxbreezelol-sudo/bonelab-modding-skill/blob/main/skills/bonelab-code-mods/SKILL.md">Read SKILL.md</a>
             </article>
             <article class="skill s-fusion">
@@ -282,6 +288,13 @@
               <p><strong>Wakes up on</strong> Fusion, LabFusion, BONELAB multiplayer, syncing a mod or avatar.</p>
               <p><strong>Carries</strong> 7 reference files and a "wave" template that still works without Fusion.</p>
               <a href="https://github.com/itxbreezelol-sudo/bonelab-modding-skill/blob/main/skills/bonelab-fusion-mods/SKILL.md">Read SKILL.md</a>
+            </article>
+            <article class="skill s-marrow">
+              <h3>bonelab-marrow-sdk</h3>
+              <p class="what">Build levels, avatars and zones in Unity, then pack them for PC and Quest.</p>
+              <p><strong>Wakes up on</strong> the Marrow SDK, pallets and crates, Asset Warehouse, Zone Links, Player Marker, Pack Pallet, custom avatars and levels.</p>
+              <p><strong>Carries</strong> 9 reference files, from project setup to a pre-pack checklist. Uses your Unity and Blender MCP servers when they're connected, and says so.</p>
+              <a href="https://github.com/itxbreezelol-sudo/bonelab-modding-skill/blob/main/skills/bonelab-marrow-sdk/SKILL.md">Read SKILL.md</a>
             </article>
           </div>
         </div>
@@ -403,10 +416,48 @@
     </div>
   </section>
 
+  <section class="band band-ink" id="marrow">
+    <div class="wrap">
+      <div class="split">
+        <h2>Teach it the SDK, not just the code.</h2>
+        <div>
+          <p class="intro">Levels, avatars and zones are made in Unity, not in C#, and agents guess at those too. They invent component names, forget the Player Marker, or send your pack to the wrong <code class="i">Mods</code> folder. The Marrow SDK skill is written from SLZ's official docs and changelog, and it tells the agent to fetch the live docs first.</p>
+          <div class="compare">
+<pre class="code bad"><span class="tag">A common wrong answer. Nothing shows up.</span>Copy the packed folder into
+  &lt;game folder&gt;\Mods</pre>
+<pre class="code good"><span class="tag">Where content actually goes.</span>PC     %USERPROFILE%\AppData\LocalLow\
+       Stress Level Zero\BONELAB\Mods
+Quest  Android/data/com.StressLevelZero.BONELAB
+       /files/Mods</pre>
+          </div>
+          <ul class="rules">
+            <li><strong>One Player Marker per level.</strong>It's the level's spawn point, and the SDK says each level needs exactly one.</li>
+            <li><strong>Zone Events have no default activator.</strong>Zone Links default to the Player, but a Zone Event does nothing until you set one.</li>
+            <li><strong>Spawners belong in the root scene.</strong>In a chunked level, a spawner in a chunk scene despawns its enemy the moment that chunk streams out.</li>
+            <li><strong>Apply prefab overrides before packing.</strong>The crate reads the prefab asset, never the object in your scene.</li>
+            <li><strong>Pack for each platform.</strong>A PC pack isn't a Quest pack.</li>
+            <li><strong>No custom spawnables.</strong>The public SDK doesn't support them, so the skill says that instead of inventing a workaround.</li>
+          </ul>
+          <div class="term">
+            <header><span>Example session</span><span>Illustrative, not a recording</span></header>
+            <ol>
+              <li class="you"><span class="who">you</span><span>Check my level before I pack it.</span></li>
+              <li><span class="who">agent</span><span>Loading <code>bonelab-marrow-sdk</code>. A Unity MCP server is connected, so I'll read the project instead of guessing.</span></li>
+              <li><span class="who">agent</span><span>Unity 2021.3.16f1, Marrow SDK 1.2.1, console clean.</span></li>
+              <li><span class="who">agent</span><span class="warn">Two Player Markers in the scene. A level needs exactly one. Three Crate Spawners sit outside any zone.</span></li>
+              <li><span class="who">agent</span><span>I only read the project through the Unity MCP and changed nothing. Tell me if you want the spawners reparented. I haven't tested any of this in the game.</span></li>
+            </ol>
+          </div>
+          <p class="noteBox"><strong>Unity MCP and Blender MCP, when you have them.</strong>The skill tells the agent to read the real project through your Unity MCP, prepare avatar rigs through your Blender MCP, and say in its reply which server it used and what it changed. It never invents a Marrow component name: it checks the type exists first.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="band band-panel" id="inside">
     <div class="wrap">
       <div class="split">
-        <h2>Twenty reference files, two templates.</h2>
+        <h2>28 reference files, two templates.</h2>
         <div>
           <p class="intro">The agent reads only what the task needs. Every file is plain Markdown, so you can read them too.</p>
           <h3 class="skill-label">bonelab-code-mods</h3>
@@ -433,19 +484,51 @@
               <ul>
                 <li><a href="https://github.com/itxbreezelol-sudo/bonelab-modding-skill/blob/main/skills/bonelab-code-mods/references/barcodes.md">barcodes.md</a><span>Item, gun, NPC, avatar and level barcodes.</span></li>
                 <li><a href="https://github.com/itxbreezelol-sudo/bonelab-modding-skill/blob/main/skills/bonelab-code-mods/references/marrow-runtime.md">marrow-runtime.md</a><span>RigManager, Gun, AssetSpawner, SceneStreamer and friends.</span></li>
-                <li><a href="https://github.com/itxbreezelol-sudo/bonelab-modding-skill/blob/main/skills/bonelab-code-mods/references/avatars.md">avatars.md</a><span>Building an avatar in Unity, and switching or detecting one from code.</span></li>
-                <li><a href="https://github.com/itxbreezelol-sudo/bonelab-modding-skill/blob/main/skills/bonelab-code-mods/references/avatar-abilities.md">avatar-abilities.md</a><span>Stats, UltEvents, and the marker-based approach.</span></li>
+                <li><a href="https://github.com/itxbreezelol-sudo/bonelab-modding-skill/blob/main/skills/bonelab-code-mods/references/avatars.md">avatars.md</a><span>Switching or detecting an avatar from code.</span></li>
+                <li><a href="https://github.com/itxbreezelol-sudo/bonelab-modding-skill/blob/main/skills/bonelab-code-mods/references/avatar-abilities.md">avatar-abilities.md</a><span>The marker-based mod: abilities read from empty objects on the avatar.</span></li>
               </ul>
             </div>
             <div class="group">
-              <h3>Content mods</h3>
+              <h3>Fallback</h3>
               <ul>
-                <li><a href="https://github.com/itxbreezelol-sudo/bonelab-modding-skill/blob/main/skills/bonelab-code-mods/references/marrow-sdk.md">marrow-sdk.md</a><span>Pallets, crates, packing, the dev console.</span></li>
                 <li><a href="https://github.com/itxbreezelol-sudo/bonelab-modding-skill/blob/main/skills/bonelab-code-mods/references/fusion.md">fusion.md</a><span>A short fallback for when the Fusion skill isn't installed.</span></li>
               </ul>
             </div>
           </div>
           <p class="tmpl"><a href="https://github.com/itxbreezelol-sudo/bonelab-modding-skill/tree/main/skills/bonelab-code-mods/assets/template">assets/template</a> is a working fire-rate mod with preferences, a BoneMenu page and a csproj that checks your game folder before it builds.</p>
+
+          <h3 class="skill-label">bonelab-marrow-sdk</h3>
+          <div class="groups">
+            <div class="group">
+              <h3>Set up and fill a pallet</h3>
+              <ul>
+                <li><a href="https://github.com/itxbreezelol-sudo/bonelab-modding-skill/blob/main/skills/bonelab-marrow-sdk/references/project-setup.md">project-setup.md</a><span>Unity, the SLZ registry, first project, what each SDK version added.</span></li>
+                <li><a href="https://github.com/itxbreezelol-sudo/bonelab-modding-skill/blob/main/skills/bonelab-marrow-sdk/references/pallets-and-crates.md">pallets-and-crates.md</a><span>Pallets, crates, data cards, barcodes, dependencies.</span></li>
+                <li><a href="https://github.com/itxbreezelol-sudo/bonelab-modding-skill/blob/main/skills/bonelab-marrow-sdk/references/spawners.md">spawners.md</a><span>Crate Spawners, manual spawning, fixtures.</span></li>
+              </ul>
+            </div>
+            <div class="group">
+              <h3>Levels and zones</h3>
+              <ul>
+                <li><a href="https://github.com/itxbreezelol-sudo/bonelab-modding-skill/blob/main/skills/bonelab-marrow-sdk/references/levels.md">levels.md</a><span>Level crates, the Player Marker, build order, Scene Chunks.</span></li>
+                <li><a href="https://github.com/itxbreezelol-sudo/bonelab-modding-skill/blob/main/skills/bonelab-marrow-sdk/references/zones.md">zones.md</a><span>Zone Links, Zone Events, level loading, music and ambience.</span></li>
+              </ul>
+            </div>
+            <div class="group">
+              <h3>Avatars and shipping</h3>
+              <ul>
+                <li><a href="https://github.com/itxbreezelol-sudo/bonelab-modding-skill/blob/main/skills/bonelab-marrow-sdk/references/avatars.md">avatars.md</a><span>Import settings, the Avatar component, stats, sounds, abilities.</span></li>
+                <li><a href="https://github.com/itxbreezelol-sudo/bonelab-modding-skill/blob/main/skills/bonelab-marrow-sdk/references/packing-and-sharing.md">packing-and-sharing.md</a><span>Packing, PC and Quest install, repositories, dev console, checklist.</span></li>
+              </ul>
+            </div>
+            <div class="group">
+              <h3>When it goes wrong</h3>
+              <ul>
+                <li><a href="https://github.com/itxbreezelol-sudo/bonelab-modding-skill/blob/main/skills/bonelab-marrow-sdk/references/troubleshooting.md">troubleshooting.md</a><span>Symptoms and fixes for content that is missing or broken.</span></li>
+                <li><a href="https://github.com/itxbreezelol-sudo/bonelab-modding-skill/blob/main/skills/bonelab-marrow-sdk/references/unity-and-blender-mcp.md">unity-and-blender-mcp.md</a><span>How to work through a Unity or Blender MCP server.</span></li>
+              </ul>
+            </div>
+          </div>
 
           <h3 class="skill-label">bonelab-fusion-mods</h3>
           <div class="groups">
@@ -493,10 +576,10 @@
             <button type="button" class="copy" data-copy="#installCmd">Copy</button>
           </div>
           <ol class="steps">
-            <li>Run the commands above. They put two folders, <code class="i">bonelab-code-mods</code> and <code class="i">bonelab-fusion-mods</code>, in your agent's skills directory. Want just one? Copy only that folder out of <code class="i">skills/</code>.</li>
+            <li>Run the commands above. They put three folders, <code class="i">bonelab-code-mods</code>, <code class="i">bonelab-fusion-mods</code> and <code class="i">bonelab-marrow-sdk</code>, in your agent's skills directory. Want fewer? Copy only that folder out of <code class="i">skills/</code>.</li>
             <li>Start a new session. Skills load when a session starts, so an open one won't see it.</li>
             <li>Set <code class="i">BONELAB_DIR</code> to your game folder if you want the agent to build for you. The game needs to have run once with MelonLoader.</li>
-            <li>Ask for a mod. Mentioning BONELAB, BoneLib or MelonLoader wakes the code skill, and mentioning Fusion or multiplayer wakes the other.</li>
+            <li>Ask for a mod. Mentioning BoneLib or MelonLoader wakes the code skill, Fusion or multiplayer wakes the second, and the Marrow SDK, levels or custom avatars wake the third.</li>
           </ol>
         </div>
       </div>
@@ -512,6 +595,7 @@
           <li><strong>Game classes are listed only where they were checked.</strong> For anything else the skill tells the agent to open the proxy DLL in ILSpy or dnSpy and confirm the name first.</li>
           <li><strong>It's pinned to one moment.</strong> Written in December 2026 against the versions above. If your DLLs disagree with the text, believe the DLLs.</li>
           <li><strong>Nothing has been tried with two players.</strong> The Fusion skill's names were checked against <code class="i">LabFusion.dll</code> 1.14.3, but no one has played the code in a real server yet. Test with a second client, and expect Fusion's API to move.</li>
+          <li><strong>The Marrow SDK skill hasn't been run in Unity or the game.</strong> It summarises SLZ's official docs and changelog (SDK 1.2.1). Several features, such as fixtures and circuits, have no official how-to, so it lists them without steps. Its Blender helper script has not run yet.</li>
         </ul>
       </div>
     </div>

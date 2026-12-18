@@ -2,18 +2,19 @@
 
 ![Stop your AI from inventing BONELAB APIs: a ragdoll mannequin labelled with BoneLib and Fusion members](docs/og-image.png)
 
-Two skills for [Claude Code](https://claude.com/claude-code) and Codex that teach your coding agent how to write BONELAB mods without making things up.
+Three skills for [Claude Code](https://claude.com/claude-code) and Codex that teach your coding agent how to make BONELAB mods and content without making things up.
 
-AI agents are bad at BONELAB modding for a simple reason: most of what's online is out of date. Old tutorials use `SLZ.*` namespaces and a BoneMenu API that no longer exists, so the agent writes code that looks right and fails on the first build. These skills give it a reference checked against BoneLib 3.2.2, mods that work, and templates that build. They also tell the agent to say "I couldn't verify this" instead of inventing a method name.
+AI agents are bad at BONELAB modding for a simple reason: most of what's online is out of date. Old tutorials use `SLZ.*` namespaces and a BoneMenu API that no longer exists, so the agent writes code that looks right and fails on the first build. These skills give it a reference checked against BoneLib 3.2.2, mods that work, templates that build, and the Marrow SDK's real workflow for levels and avatars. They also tell the agent to say "I couldn't verify this" instead of inventing a method name.
 
 **Site:** https://itxbreezelol-sudo.github.io/bonelab-modding-skill/
 
 | Skill | Use it for | Wakes up on |
 |---|---|---|
-| [`bonelab-code-mods`](skills/bonelab-code-mods) | Writing, building and debugging C# mods for PCVR and Quest | BONELAB, BoneLib, BoneMenu, MelonLoader, Marrow, barcodes, avatars |
+| [`bonelab-code-mods`](skills/bonelab-code-mods) | Writing, building and debugging C# mods for PCVR and Quest | BONELAB, BoneLib, BoneMenu, MelonLoader, barcodes, spawning, guns, NPCs |
 | [`bonelab-fusion-mods`](skills/bonelab-fusion-mods) | Making a mod work for everyone in a Fusion server | Fusion, LabFusion, BONELAB multiplayer, syncing a mod or avatar |
+| [`bonelab-marrow-sdk`](skills/bonelab-marrow-sdk) | Making levels, avatars and zones in Unity and packing them for PC and Quest | Marrow SDK, pallets, crates, Asset Warehouse, Zone Links, Pack Pallet, custom avatars |
 
-Install both. The code skill hands multiplayer questions to the Fusion skill.
+Install all three. The code skill hands multiplayer questions to the Fusion skill and level or avatar questions to the Marrow SDK skill. The Marrow SDK skill uses your Unity MCP and Blender MCP servers when they're connected, and tells you when it does.
 
 ## Install
 
@@ -35,7 +36,7 @@ mkdir -p ~/.claude/skills
 cp -r bonelab-modding-skill/skills/* ~/.claude/skills/
 ```
 
-For Codex, use `.codex` in place of `.claude`. Want only one skill? Copy just that folder. Start a new session afterwards, because skills are read when a session starts.
+For Codex, use `.codex` in place of `.claude`. Want fewer skills? Copy just those folders. Start a new session afterwards, because skills are read when a session starts.
 
 If you want the agent to build mods for you, set `BONELAB_DIR` to your game folder. The game has to have been launched once with MelonLoader so the proxy assemblies exist.
 
@@ -49,7 +50,7 @@ Ask for a mod and mention what it's about. Something like:
 
 ## What's inside
 
-**`skills/bonelab-code-mods`** (13 reference files, one template)
+**`skills/bonelab-code-mods`** (12 reference files, one template)
 
 | Path | What it covers |
 |---|---|
@@ -61,12 +62,26 @@ Ask for a mod and mention what it's about. Something like:
 | `references/recipes.md` | Full example mods: spawning, ammo, NPCs, gravity, avatars, levels, waves |
 | `references/barcodes.md` | Item, gun, NPC, avatar and level barcodes |
 | `references/marrow-runtime.md` | `RigManager`, `Gun`, `AssetSpawner`, `SceneStreamer` and friends |
-| `references/avatars.md`, `avatar-abilities.md` | Avatars from Unity and from code, plus abilities |
-| `references/marrow-sdk.md` | Content mods: pallets, crates, packing, the dev console |
+| `references/avatars.md`, `avatar-abilities.md` | Switching and detecting avatars from code, and the marker-based ability mod |
 | `references/quest.md` | Quest and Android differences |
 | `references/fusion.md` | A short fallback for when the Fusion skill isn't installed |
 | `references/troubleshooting.md` | When a mod doesn't load, crashes, or does nothing |
 | `assets/template/` | A fire-rate mod with preferences, a menu page and a csproj that checks your game folder |
+
+**`skills/bonelab-marrow-sdk`** (9 reference files)
+
+| Path | What it covers |
+|---|---|
+| `SKILL.md` | Which kind of mod you're making, the rules that prevent most bugs, and when to read the live docs |
+| `references/project-setup.md` | Unity, the SLZ registry, first launch, what each SDK version added |
+| `references/pallets-and-crates.md` | Pallets, crates, data cards, barcodes, dependencies |
+| `references/spawners.md` | Crate Spawners, manual spawning, features with no official page |
+| `references/levels.md` | Level crates, the Player Marker, build order, Scene Chunks |
+| `references/zones.md` | Zone Links, Zone Events, level loading, music and ambience |
+| `references/avatars.md` | Import settings, the Avatar component, stats, sounds, abilities |
+| `references/packing-and-sharing.md` | Packing, PC and Quest install, repositories, the dev console, a pre-pack checklist |
+| `references/troubleshooting.md` | Content that's missing, invisible or broken |
+| `references/unity-and-blender-mcp.md` | Working through a Unity or Blender MCP server, and saying so |
 
 **`skills/bonelab-fusion-mods`** (7 reference files, one template)
 
@@ -87,6 +102,7 @@ Ask for a mod and mention what it's about. Something like:
 - It can't compile anything without your game. The proxy DLLs come from your own install and none are included.
 - Game classes are only listed where they were checked. For everything else the skills send the agent to ILSpy or dnSpy.
 - It's written against Patch 6, BoneLib 3.2.2, Marrow SDK 1.2.1 and LabFusion 1.14.3 (December 2026). If your DLLs disagree with the text, trust the DLLs.
+- The Marrow SDK skill summarises SLZ's official docs and changelog (SDK 1.2.1). It hasn't been run in Unity or in the game, and a few features (fixtures, circuits) have no official how-to, so it lists them without steps.
 - Nothing in the Fusion skill has been tried with two players. Names were checked against `LabFusion.dll` 1.14.3, but test with a second client.
 - The Fusion skill won't help build cheats. Fusion's repository forbids AI tools from helping with mods that cheat, grief, impersonate players or evade bans, and the skill follows that.
 

@@ -136,4 +136,4 @@ Test with the headset on, in a busy level, not only in an empty one.
 | Frame drops after a while | Spawned objects accumulating, or a growing list |
 | Game closes on level load | A cached object from the old level, or out of memory |
 
-Content pallets use a different location; see [marrow-sdk.md](marrow-sdk.md).
+Content pallets (levels, avatars) use a different location from code mods: `Android/data/com.StressLevelZero.BONELAB/files/Mods`. Packing them is covered by the `bonelab-marrow-sdk` skill, if it is available.
